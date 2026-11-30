@@ -2,14 +2,18 @@ name: build
 
 on:
   push:
+    branches:
+      - main
   pull_request:
+    branches:
+      - main
 
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version: 1.26.0
       - name: Install golangci-lint
@@ -20,11 +24,11 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version: 1.26.0
-      - uses: engineerd/setup-kind@v0.6.2
+      - uses: engineerd/setup-kind@v0.6.0
         with:
           version: "v0.24.0"
       - name: Run Unit tests
