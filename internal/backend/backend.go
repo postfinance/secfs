@@ -2,14 +2,13 @@
 package backend
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"strings"
 	"sync"
 	"syscall"
 	"time"
-
-	"golang.org/x/net/context"
 
 	corev1 "k8s.io/api/core/v1"
 	apierr "k8s.io/apimachinery/pkg/api/errors"

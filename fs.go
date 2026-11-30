@@ -87,7 +87,6 @@ func (sfs secfs) Mkdir(name string, _ os.FileMode) error {
 	}
 
 	_, err = Open(sfs.backend, name)
-
 	if err == nil {
 		return wrapPathError("Mkdir", name, syscall.EEXIST)
 	}
@@ -150,7 +149,8 @@ func (sfs secfs) OpenFile(name string, flag int, _ os.FileMode) (afero.File, err
 	}
 
 	// enable read-write mode
-	f.(*File).readonly = false
+	fi, _ := f.(*File)
+	fi.readonly = false
 
 	if flag&os.O_APPEND > 0 {
 		if _, err := f.Seek(0, io.SeekEnd); err != nil {
@@ -174,7 +174,7 @@ func (sfs secfs) Remove(name string) error {
 		return wrapPathError("Remove", name, err)
 	}
 
-	s := si.Sys().(*File)
+	s, _ := si.Sys().(*File)
 
 	if si.IsDir() {
 		if !s.isEmptyDir() {
@@ -207,7 +207,7 @@ func (sfs secfs) RemoveAll(name string) error {
 		return wrapPathError("RemoveAll", name, err)
 	}
 
-	s := si.Sys().(*File)
+	s, _ := si.Sys().(*File)
 
 	if si.IsDir() {
 		// remove secret

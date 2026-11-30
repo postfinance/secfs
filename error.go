@@ -15,12 +15,12 @@ var (
 )
 
 func wrapPathError(op, name string, err error) error {
-	switch err {
-	case nil:
+	switch {
+	case err == nil:
 		return nil
-	case syscall.EEXIST:
+	case errors.Is(err, syscall.EEXIST):
 		return &os.PathError{Op: op, Path: name, Err: fs.ErrExist}
-	case syscall.ENOENT:
+	case errors.Is(err, syscall.ENOENT):
 		return &os.PathError{Op: op, Path: name, Err: fs.ErrNotExist}
 	default:
 		return &os.PathError{Op: op, Path: name, Err: err}
@@ -29,12 +29,12 @@ func wrapPathError(op, name string, err error) error {
 
 //nolint:unparam // op is currently only "Rename"
 func wrapLinkError(op, o, n string, err error) error {
-	switch err {
-	case nil:
+	switch {
+	case err == nil:
 		return nil
-	case syscall.EEXIST:
+	case errors.Is(err, syscall.EEXIST):
 		return &os.LinkError{Op: op, Old: o, New: n, Err: fs.ErrExist}
-	case syscall.ENOENT:
+	case errors.Is(err, syscall.ENOENT):
 		return &os.LinkError{Op: op, Old: o, New: n, Err: fs.ErrNotExist}
 	default:
 		return &os.LinkError{Op: op, Old: o, New: n, Err: err}
