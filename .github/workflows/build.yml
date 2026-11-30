@@ -17,7 +17,7 @@ jobs:
         with:
           go-version: 1.26.0
       - name: Install golangci-lint
-        uses: golangci/golangci-lint-action@master
+        uses: golangci/golangci-lint-action@v9
         with:
           version: v2.15.0
           args: -v --timeout=5m
@@ -28,9 +28,7 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version: 1.26.0
-      - uses: engineerd/setup-kind@v0.6.0
-        with:
-          version: "v0.24.0"
+      - uses: helm/kind-action@v1
       - name: Run Unit tests
         run: go test -race -covermode atomic -coverprofile=profile.cov ./...
       - name: Send coverage
